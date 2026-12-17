@@ -23,7 +23,6 @@ curl -fsSL --connect-timeout 10 --max-time 60 --retry 2 \
     -o "$tmp/init.sh"
 
 sed -i -E '/^[[:blank:]]*apt full-upgrade -y /d' "$tmp/init.sh"
-sed -i -E 's/golang-1\.27-go/golang-1\.24-go/g' "$tmp/init.sh"
 TMPDIR="$tmp" bash -e "$tmp/init.sh"
 apt-get install -y dos2unix libfuse-dev
 for tool in gcc g++ clang go node yarn gh ccache upx padjffs2 po2lmo; do
